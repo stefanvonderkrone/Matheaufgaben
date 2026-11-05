@@ -48,6 +48,7 @@ Each feature file starts with an H1 and one paragraph. It then uses these four H
 - [Manual seed](./manual-seed.md) covers typing a seed and choosing Go.
 - [New worksheet](./new-worksheet.md) covers a new random seed and the return to the overview.
 - [Addition and subtraction](./addition-subtraction.md) covers the German controls and seed `42`.
+- [Potenzen 2 seed](./potenzen-2-seed.md) covers seed `12345`, a second load, seed `42`, and the Klasse 5 link.
 
 ## Not mapped yet
 

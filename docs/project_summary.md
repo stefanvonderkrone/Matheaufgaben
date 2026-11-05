@@ -24,8 +24,9 @@ src/
 │   ├── math_config.ts            # Globale Konfiguration
 │   └── problem_types.ts          # TypeScript Interfaces
 ├── pages/
-│   ├── index_page.tsx            # Startseite mit Übersicht
-│   └── division_page.tsx         # Arbeitsblatt-Seite
+│   └── index_page.tsx            # Startseite mit Übersicht
+├── sheets.tsx           # Routen und die Klassenliste
+├── sheet_frame.tsx      # Gemeinsamer Arbeitsblatt-Kopf
 ├── utils/
 │   ├── division_generator.ts     # Aufgaben-Generierung
 │   └── random_generator.ts       # Seed-basierte PRNG

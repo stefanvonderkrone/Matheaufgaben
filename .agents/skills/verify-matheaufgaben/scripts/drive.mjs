@@ -91,6 +91,15 @@ function findChrome() {
   }
   const cache = join(homedir(), 'Library/Caches/ms-playwright');
   if (existsSync(cache)) {
+    // Chrome for Testing 149 headless never finishes Page.captureScreenshot on this Mac.
+    // The headless shell of the same revision returns the image.
+    const shells = readdirSync(cache)
+      .filter((name) => name.startsWith('chromium_headless_shell-'))
+      .sort();
+    for (const dir of shells.reverse()) {
+      const bin = join(cache, dir, 'chrome-headless-shell-mac-arm64/chrome-headless-shell');
+      if (existsSync(bin)) return bin;
+    }
     const dirs = readdirSync(cache)
       .filter((name) => name.startsWith('chromium-') && !name.includes('headless'))
       .sort();
@@ -256,6 +265,7 @@ async function click(cdp, role, name) {
     fail(`Expected 1 ${role} named ${JSON.stringify(name)}. Found ${matches.length}. Names: ${names.join(' | ')}`);
   }
   await cdp.send('DOM.getDocument', { depth: 0 });
+  await cdp.send('DOM.scrollIntoViewIfNeeded', { backendNodeId: matches[0].backendDOMNodeId });
   const box = await cdp.send('DOM.getBoxModel', { backendNodeId: matches[0].backendDOMNodeId });
   const quad = box.model.content;
   const x = (quad[0] + quad[2] + quad[4] + quad[6]) / 4;

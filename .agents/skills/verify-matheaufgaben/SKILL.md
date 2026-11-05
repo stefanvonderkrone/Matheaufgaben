@@ -30,12 +30,13 @@ The command starts `node_modules/.bin/vite` with `--host 127.0.0.1 --port 5199 -
 Launch then starts Chrome with a new profile under `artifacts/verify-matheaufgaben/run/chrome-profile`. The browser is headless. The script looks for a binary in this order.
 
 1. `VERIFY_CHROME` when it is set.
-2. The newest `chromium-*` build under `~/Library/Caches/ms-playwright`, except headless-shell builds.
-3. Google Chrome.
-4. Google Chrome Canary.
-5. Chromium.
+2. The newest `chromium_headless_shell-*` build under `~/Library/Caches/ms-playwright`.
+3. The newest `chromium-*` build in that cache, except a name that contains `headless`.
+4. Google Chrome.
+5. Google Chrome Canary.
+6. Chromium.
 
-The proof run used Google Chrome for Testing from `chromium-1228` in that cache. This Mac has no Google Chrome.app. Chrome Canary is installed and was not selected.
+Use the headless shell. Chrome for Testing 149 headless never finishes `Page.captureScreenshot` on this Mac. Text and the accessibility tree still work in that browser. The shell of the same revision returns the image. This Mac has no Google Chrome.app. Chrome Canary is installed and is not selected.
 
 Launch opens `http://127.0.0.1:5199/` and waits until the page shows `Math Practice Worksheets` and `Schriftliche Division`. Ready means those words are visible. A listening port is not enough.
 

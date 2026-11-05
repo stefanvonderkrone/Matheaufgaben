@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && node --experimental-strip-types scripts/check-potenzen2.mjs && node scripts/check-grid-doc.mjs && vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },

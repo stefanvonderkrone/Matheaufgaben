@@ -49,29 +49,11 @@ const divisionWithRemainderConfig = {
 
 ## Grid-Layout (16×14)
 
-Das spezielle Raster für jede Aufgabe:
+`DivisionMitRestGrid` zeichnet das Raster. Das Raster hat 16 Spalten und 14 Zeilen.
 
-```
-Zeile 0:  [Ü] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ]
-          ↑ "Ü" in Ecke oben links
-
-Zeile 2:  [ ] [D] [D] [D] [D] [D] [D] [÷] [d] [=] [ ] [ ] [ ] [ ] [ ] [ ]
-          ↑   ↑   ↑   ↑   ↑   ↑   ↑   ↑   ↑   ↑
-          │   │   │   │   │   │   │   │   │   └── Ergebnisbereich
-          │   │   │   │   │   │   │   │   └── Divisor (d)
-          │   │   │   │   │   │   │   └── Teilungszeichen (÷)
-          │   └───┴───┴───┴───┴───┴───── Dividende (4-6 Ziffern)
-          └── Start bei Spalte 1
-
-Zeile 10: [ ] [ ] [ ] [ ] [ ] [ ] [ ] [P:] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ]
-                                        ↑
-                                        └── "P:" unter dem Divisor (8 Zeilen unter der Aufgabe)
-```
-
-**Positionen:**
-- **"Ü"**: Zeile 0, Spalte 0 (oben links)
-- **Aufgabe**: Zeile 2, Spalte 1 (Dividende), gefolgt von ÷, Divisor und =
-- **"P:"**: Zeile 10, Spalte des Divisors (8 Zeilen unter der Aufgabe)
+- Ü steht in Zeile 0, Spalte 0.
+- Die Aufgabe steht in Zeile 2. Die Dividende beginnt in Spalte 1. Danach folgen ÷, der Divisor und =.
+- P: steht in Zeile 10, in der Spalte des Divisors. Diese Spalte ist die Länge der Dividende plus 2.
 
 ## Dateien
 
@@ -81,7 +63,7 @@ Zeile 10: [ ] [ ] [ ] [ ] [ ] [ ] [ ] [P:] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ]
 - `src/components/division_mit_rest_grid.tsx` - 16×14 Raster-Komponente
 - `src/components/division_mit_rest_problem.tsx` - Problem-Komponente
 - `src/components/division_mit_rest_worksheet.tsx` - 2-Spalten Worksheet
-- `src/pages/schriftliche_division_mit_rest_page.tsx` - Hauptseite
+- `src/sheets.tsx` - Route `/schriftliche-division-mit-rest`
 
 ### Geänderte Dateien
 
@@ -136,13 +118,7 @@ Tatsächliche Ausgabe mit Rest:
 - Quotient: 6469
 - Rest: 1
 
-**Grid-Darstellung:**
-```
-Spalten:   0   1   2   3   4   5   6   7   8   9   10  11  12  13  14  15
-Zeile 0:  [Ü] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ]
-Zeile 2:  [ ] [4] [5] [2] [8] [4] [÷] [7] [=] [ ] [ ] [ ] [ ] [ ] [ ] [ ]
-Zeile 10: [ ] [ ] [ ] [ ] [ ] [ ] [ ] [P:] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ]
-```
+Für die Dividende 45284 steht der Divisor in Spalte 7. P: steht in derselben Spalte. Die Zellen setzt `DivisionMitRestGrid`.
 
 ## Drucken
 

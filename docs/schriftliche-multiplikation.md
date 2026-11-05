@@ -94,7 +94,7 @@ Zeile 3-5: [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ] [ ]
 - `src/components/multiplication_grid.tsx` - 9×6 Raster-Komponente
 - `src/components/multiplication_problem.tsx` - Problem-Komponente
 - `src/components/multiplication_worksheet.tsx` - 2-Spalten Worksheet
-- `src/pages/multiplication_page.tsx` - Hauptseite
+- `src/sheets.tsx` - Route `/multiplication`
 
 ### Geänderte Dateien
 

@@ -64,8 +64,9 @@ src/
 │   ├── math_config.ts            # Global settings
 │   └── problem_types.ts          # TypeScript interfaces
 ├── pages/               # Page components
-│   ├── index_page.tsx            # Overview page
-│   └── division_page.tsx         # Division worksheet page
+│   └── index_page.tsx            # Overview page
+├── sheets.tsx           # Worksheet routes and the Klasse list
+├── sheet_frame.tsx      # Shared worksheet header
 ├── utils/               # Utility functions
 │   ├── division_generator.ts     # Problem generation logic
 │   └── random_generator.ts       # Seeded random numbers

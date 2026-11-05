@@ -19,19 +19,3 @@ export class SeededRandom {
     return Math.floor(this.next() * (max - min + 1)) + min;
   }
 }
-
-// Parse seed from URL query parameter
-export function getSeedFromUrl(): number {
-  const urlParams = new URLSearchParams(window.location.search);
-  const seedParam = urlParams.get('seed');
-  
-  if (seedParam) {
-    const seed = parseInt(seedParam, 10);
-    if (!isNaN(seed)) {
-      return seed;
-    }
-  }
-  
-  // Generate random seed if none provided
-  return Math.floor(Math.random() * 1000000);
-}

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { gradeCategories } from '../config/grades';
+import { gradeCategories } from '../sheets';
 
 function withRandomSeed(path: string): string {
   const seed = Math.floor(Math.random() * 1000000);
@@ -36,7 +36,7 @@ export function IndexPage() {
             ) : (
               <ul className="space-y-2">
                 {category.worksheets.map((worksheet) => (
-                  <li key={worksheet.id}>
+                  <li key={worksheet.path}>
                     <Link
                       to={worksheet.url}
                       className={`block p-4 rounded-lg transition-colors ${worksheet.colorClass}`}
