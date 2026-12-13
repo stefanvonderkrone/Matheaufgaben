@@ -5,6 +5,7 @@ import { CalculationRulesWorksheet } from './components/calculation_rules_worksh
 import { DivisionMitRestWorksheet } from './components/division_mit_rest_worksheet';
 import { DivisionWorksheet } from './components/division_worksheet';
 import { EstimateWorksheet } from './components/estimate_worksheet';
+import { Klassenarbeit1Worksheet } from './components/klassenarbeit1_worksheet';
 import { MixedWorksheet } from './components/mixed_worksheet';
 import { MultiplicationWorksheet } from './components/multiplication_worksheet';
 import { NumberLineWorksheet } from './components/number_line_worksheet';
@@ -12,6 +13,7 @@ import { Potenzen2Worksheet } from './components/potenzen2_worksheet';
 import { PowersWorksheet } from './components/powers_worksheet';
 import { RoundingWorksheet } from './components/rounding_worksheet';
 import { StoryProblemsWorksheet } from './components/story_problems_worksheet';
+import { generateKlassenarbeit1 } from './klassenarbeit1';
 import { generatePotenzen2 } from './potenzen2';
 import { generateAdditionSubtractionProblems } from './utils/addition_subtraction_generator';
 import { generateCalculationRulesProblems } from './utils/calculation_rules_generator';
@@ -190,6 +192,16 @@ export const sheets = [
     colorClass: 'bg-fuchsia-100 hover:bg-fuchsia-200',
     language: 'de',
     render: (seed) => <Potenzen2Worksheet blocks={generatePotenzen2(seed)} />,
+  },
+  {
+    path: '/klassenarbeit-1',
+    gradeId: 'klasse-5',
+    title: 'Übung Klassenarbeit 1',
+    heading: 'Übung 1. KA: Natürliche Zahlen & Brüche',
+    description: '3 Stationen: Rechnen, Sachaufgaben, Brüche. Mit Lösung.',
+    colorClass: 'bg-emerald-100 hover:bg-emerald-200',
+    language: 'de',
+    render: (seed) => <Klassenarbeit1Worksheet sheet={generateKlassenarbeit1(seed)} />,
   },
 ] as const satisfies readonly Sheet[];
 
